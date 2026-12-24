@@ -4,7 +4,7 @@ from common import *
 from history import table, fuse
 from sklearn.metrics import confusion_matrix, f1_score
 d = load_dev(); lab = d.set_index('observation_id').y
-p = np.mean([np.load(CACHE/f'oof_{n}.npy') for n in sys.argv[1:]], 0); q = p.copy()
+p = np.mean([load_pred(f'oof_{n}', d.observation_id) for n in sys.argv[1:]], 0); q = p.copy()
 for k in range(5):
     tr, va = d[d.fold != k], (d.fold == k).values
     q[va] = fuse(p[va], d[va], lab, table(tr, lab), np.bincount(tr.y, minlength=8)/len(tr), .5)

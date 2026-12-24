@@ -22,10 +22,11 @@ if A.baseline:
         m = timm.create_model(n, pretrained=True, num_classes=0).eval()
         c = make_pipeline(StandardScaler(), LogisticRegression(C=.01, max_iter=1000, class_weight='balanced')).fit(feats(m, pixels(d, 'development', 'dev')), d.y)
         ps.append(c.predict_proba(feats(m, pixels(t, 'evaluation-inputs', 'targets'))))
-ps += [np.load(CACHE/f'eval_{r}.npy') for r in A.runs]
+ids = pd.read_csv(ROOT/'data/evaluation-inputs/targets.csv'); assert set(ids.observation_id) == set(t.observation_id)
+ps += [load_pred(f'eval_{r}', t.observation_id) for r in A.runs]; check_links(t, e)
 lab = e[e.y.notna()].set_index('observation_id').y
-q = fuse(np.mean(ps, 0), t, lab, table(d, d.set_index('observation_id').y), np.bincount(d.y, minlength=8)/len(d), A.w)
+q = fuse(np.mean(ps, 0), t, lab, table(d, d.set_index("observation_id").y, site=True), np.bincount(d.y, minlength=8)/len(d), A.w)
 t['stage'] = [STAGES[i] for i in q.argmax(1)]
-ids = pd.read_csv(ROOT/'data/evaluation-inputs/targets.csv')
-ids.merge(t[['observation_id', 'stage']], how='left', validate='1:1').to_csv(ROOT/'predictions.csv', index=False)
+out = ids.merge(t[['observation_id', 'stage']], how='left', validate='1:1'); assert out.stage.isin(STAGES).all()
+out.to_csv(ROOT/'predictions.csv', index=False)
 print(t.stage.value_counts().reindex(STAGES).to_dict())

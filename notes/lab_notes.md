@@ -21,8 +21,16 @@ All scores: 5 folds, whole regions held out, development data only.
 | 4 | 3 + previous-stage history, weight 0.5 | 0.836 | 0.806 |
 | 5 | Copy the previous stage (rows with history only) | 0.484 | 0.462 |
 
-The history weight was compared on the same folds it is reported on, so row 4 is slightly optimistic.
-Running: fine-tuned ConvNeXt-Nano, with and without dimming pixels outside the mask (folds 0 and 1).
+Row 4 is a development result tuned on the same folds, so its optimism is unknown. Rows 6 and 7 choose the weight
+for each fold on the other four folds.
+
+| # | Setup (image model = row 3) | Accuracy | Macro F1 |
+|---|---|---|---|
+| 6 | Pooled history, weight chosen on other folds | 0.833 | 0.802 |
+| 7 | Site-specific history shrunk to pooled (k=20), weight chosen on other folds | 0.840 | 0.810 |
+
+Row 7 beats row 6 in all five folds. The idea came from Codex; k=20 was fixed in advance, not tuned.
+Laptop fine-tuning pilot was stopped part-way and gave no result.
 
 ## Error analysis of row 4 (392 errors)
 - 79% of errors are one stage away; 57% are too high.
@@ -30,4 +38,10 @@ Running: fine-tuned ConvNeXt-Nano, with and without dimming pixels outside the m
   Purlin .898, Module Completed .982.
 - Largest single confusion: true Rafter predicted Bracing (48 of 200); the reverse happens 37 times of 246.
 - Accuracy by site ranges from .761 (s_dc43, also the source of 374 of 680 targets) to .941 (s_d96f).
-- 58 of 1,468 confident predictions (above 0.8) are wrong: candidates for label errors, not yet inspected.
+- 58 of 1,468 confident predictions (above 0.8) are wrong. They are worth inspecting; that alone does not make them label errors.
+
+## Review by Codex before the GPU run
+- No leakage or image-label mismatch found. Fixed: IDs now travel with every cache and prediction, each finished
+  fold is saved, and the schedule no longer advances on skipped AMP steps.
+- Codex warned that augmentation might hide a table's end. Measured: tables have at least 11% margin at both ends and
+  the most a view can lose is 6.5%, so ends stay visible. Vertical shift was cut from 8% to 4% to stay inside the 6.2% margin.

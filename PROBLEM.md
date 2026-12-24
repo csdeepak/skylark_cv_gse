@@ -19,7 +19,9 @@ matter as much as common ones.
 - For an evaluation target, use only its image, its metadata and that table's supplied history up to the
   target survey.
 - Never train or select on evaluation targets, hand-label or edit their predictions, or look for hidden labels.
-- Keep the supplied data confidential: no public notebooks, repositories or uploads.
+- Keep the supplied data confidential. The brief allows working locally or on cloud platforms (it names Google
+  Colab and Kaggle Notebooks). It forbids publicly sharing the dataset, publishing notebooks that contain it, and
+  uploading it to publicly accessible repositories.
 
 **Deliverables.** `predictions.csv`, code, and a 1-2 page report with the author's own reasoning, at least one
 experiment, what failed, next steps, and a note on how AI tools were used. No dataset in the ZIP.

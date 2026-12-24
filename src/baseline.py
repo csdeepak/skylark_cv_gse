@@ -16,5 +16,5 @@ f = np.concatenate(f); p = np.zeros((len(d), 8))
 for k in range(5):
     tr = (d.fold != k).values
     p[~tr] = make_pipeline(StandardScaler(), LogisticRegression(C=.01, max_iter=1000, class_weight='balanced')).fit(f[tr], d.y[tr]).predict_proba(f[~tr])
-np.save(CACHE/f'oof_lr_{name}.npy', p)
+save_pred(f'oof_lr_{name}', d.observation_id, p)
 print(name, score(d.y, p.argmax(1)), 'per fold', [score(d.y[d.fold == k], p[d.fold == k].argmax(1)) for k in range(5)], round(time.time()-t), 's')
