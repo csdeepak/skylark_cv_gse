@@ -1,13 +1,14 @@
 """Write predictions.csv for the evaluation targets.
 python src/predict.py --baseline                 frozen features + logistic regression, fitted on all development data
 python src/predict.py --runs tagA tagB           average the fold models saved by train.py --predict
+  add --pair tagC tagD                           mix in two-photo runs from train_pair.py --predict
 Only each target's own image, metadata and supplied earlier label are used. No prediction is edited by hand.
 """
 import argparse
 from common import *
 from history import table, fuse
 a = argparse.ArgumentParser(); a.add_argument('--baseline', action='store_true'); a.add_argument('--runs', nargs='*', default=[])
-a.add_argument('--w', type=float, default=.5, help='history weight, chosen on development folds'); A = a.parse_args()
+a.add_argument('--pair', nargs='*', default=[], help='two-photo runs, averaged and mixed half and half'); a.add_argument('--w', type=float, default=.5, help='history weight, chosen on development folds'); A = a.parse_args()
 d = load_dev(); e = load_eval(); t = e[e.y.isna()].reset_index(drop=True); ps = []
 if A.baseline:
     import torch, timm
@@ -26,6 +27,7 @@ ids = pd.read_csv(ROOT/'data/evaluation-inputs/targets.csv'); assert set(ids.obs
 ps += [load_pred(f'eval_{r}', t.observation_id) for r in A.runs]; check_links(t, e)
 lab = e[e.y.notna()].set_index('observation_id').y
 q = fuse(np.mean(ps, 0), t, lab, table(d, d.set_index("observation_id").y, site=True), np.bincount(d.y, minlength=8)/len(d), A.w)
+if A.pair: q = (q+np.mean([load_pred(f'eval_{r}', t.observation_id) for r in A.pair], 0))/2
 t['stage'] = [STAGES[i] for i in q.argmax(1)]
 out = ids.merge(t[['observation_id', 'stage']], how='left', validate='1:1'); assert out.stage.isin(STAGES).all()
 out.to_csv(ROOT/'predictions.csv', index=False)

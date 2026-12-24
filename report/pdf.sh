@@ -1,0 +1,2 @@
+#!/bin/bash
+cd "$(dirname "$0")" && ../.venv/Scripts/python.exe build_report.py && "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$TEMP/chr-report" --print-to-pdf="$(cygpath -w "$PWD/report.pdf")" "file:///$(cygpath -m "$PWD/report.html")" 2>/dev/null; python -c "import pypdf; print('pages', len(pypdf.PdfReader('report.pdf').pages))"; mgs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r110 -sOutputFile="$(cygpath -m "$TEMP")/rep%d.png" report.pdf

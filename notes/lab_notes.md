@@ -81,3 +81,14 @@ History = site-specific, weight for each fold chosen on the other four folds.
 - Top 22 most confident errors, viewed on development images only: several Bracing labels show visible purlins (possible
   label errors); some are partly finished tables, where the model reports work that has not reached the whole table
   (holes along only part of a Not Started table; missing modules on a Purlin table). No labels were changed.
+
+## Second GPU session (24 Dec, from 12:52 PM): two-photo models
+Rule written at 12:58 PM, before any fold of these runs had a score:
+- Runs: pair_small, pair_small_s1, pair_dino (current photo, earlier photo and earlier stage). single_dino is a control and is not blended.
+- Candidate = half the submitted model (12 runs, site history at 0.5) + half the plain average of the three two-photo runs.
+- Use the candidate only if both accuracy and macro F1 go up on the same held-out regions. No other mix will be tried for submission.
+
+## Corrections after Codex's third review
+- The exact submitted setting (fixed weight 0.5) scores .904 / .881 (`src/final_eval.py`). The .900 / .875 above lets each fold pick its own weight.
+- Dimming outside the mask: -0.3 points over four matched pairs, 95% interval -1.0 to 0.3. It did not help, and we cannot say it hurts.
+- Larger input helped Small (+0.5, +0.6) but not Nano (-0.5, -0.2).

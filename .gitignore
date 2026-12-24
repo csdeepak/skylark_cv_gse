@@ -10,3 +10,6 @@ __pycache__/
 *.zip
 *.png
 *.jpg
+brag-output/composition/.hyperframes/
+brag-output/*.mp4
+outputs/*.log

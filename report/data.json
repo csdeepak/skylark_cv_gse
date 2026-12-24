@@ -1,0 +1,203 @@
+{
+ "steps": [
+  {
+   "name": "One frozen model + simple classifier",
+   "acc": 0.8058,
+   "macro_f1": 0.7709
+  },
+  {
+   "name": "Average of two frozen models",
+   "acc": 0.82,
+   "macro_f1": 0.7866
+  },
+  {
+   "name": "+ earlier stage, same rule everywhere",
+   "acc": 0.8363,
+   "macro_f1": 0.806
+  },
+  {
+   "name": "+ earlier stage, learned per site",
+   "acc": 0.8418,
+   "macro_f1": 0.813
+  },
+  {
+   "name": "Fine-tune the image model (photo only)",
+   "acc": 0.8877,
+   "macro_f1": 0.8624
+  },
+  {
+   "name": "Blend 12 fine-tuned runs (photo only)",
+   "acc": 0.8977,
+   "macro_f1": 0.8734
+  },
+  {
+   "name": "+ earlier stage, learned per site",
+   "acc": 0.904,
+   "macro_f1": 0.8806
+  }
+ ],
+ "f1": [
+  0.956,
+  0.87,
+  0.905,
+  0.87,
+  0.695,
+  0.789,
+  0.965,
+  0.995
+ ],
+ "cm": [
+  [
+   333,
+   6,
+   4,
+   5,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   11,
+   127,
+   5,
+   7,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   4,
+   219,
+   26,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   2,
+   4,
+   5,
+   315,
+   14,
+   10,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   20,
+   129,
+   49,
+   2,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   27,
+   202,
+   16,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   0,
+   3,
+   343,
+   2
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   497
+  ]
+ ],
+ "triage": [
+  {
+   "check": 0.0,
+   "acc": 0.904,
+   "caught": 0.0
+  },
+  {
+   "check": 0.05,
+   "acc": 0.9214,
+   "caught": 0.222
+  },
+  {
+   "check": 0.1,
+   "acc": 0.9378,
+   "caught": 0.417
+  },
+  {
+   "check": 0.15,
+   "acc": 0.9538,
+   "caught": 0.591
+  },
+  {
+   "check": 0.2,
+   "acc": 0.9666,
+   "caught": 0.722
+  },
+  {
+   "check": 0.25,
+   "acc": 0.9727,
+   "caught": 0.787
+  },
+  {
+   "check": 0.3,
+   "acc": 0.9738,
+   "caught": 0.809
+  },
+  {
+   "check": 0.35,
+   "acc": 0.973,
+   "caught": 0.817
+  },
+  {
+   "check": 0.4,
+   "acc": 0.9736,
+   "caught": 0.835
+  }
+ ],
+ "site": {
+  "s_ea1b": [
+   0.908,
+   530
+  ],
+  "s_d96f": [
+   0.988,
+   495
+  ],
+  "s_e08c": [
+   0.939,
+   280
+  ],
+  "s_dc43": [
+   0.855,
+   1090
+  ]
+ },
+ "errors": 230,
+ "adjacent": 0.822,
+ "acc_ci": [
+  0.876,
+  0.932
+ ],
+ "pair": []
+}

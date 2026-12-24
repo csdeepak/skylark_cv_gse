@@ -1,0 +1,7 @@
+torch>=2.6
+torchvision
+timm>=1.0.20
+scikit-learn
+pandas
+numpy
+pillow
