@@ -1,0 +1,12 @@
+data/
+.venv/
+outputs/cache/
+*.onnx
+*.pt
+*.pth
+*.npy
+*.npz
+__pycache__/
+*.zip
+*.png
+*.jpg
