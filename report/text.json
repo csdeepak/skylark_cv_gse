@@ -11,7 +11,7 @@
   "Neighbouring tables at other stages appear in many crops."
  ],
  "split": "A random split would put neighbours, or the same table on another day, in both training and test. Hiding whole regions copies the real evaluation.",
- "progress": "The fine-tuned pipeline brought the largest gain: the same network went from 80.6% to 88.8%. Site history then added 2.2 points to the frozen pair, but 0.6 to the stronger fine-tuned blend.",
+ "progress": "Fine-tuning brought the largest gain, 80.6% to 88.8% on the same network. History added 2.2 points to the frozen pair, 0.6 to the final blend.",
  "experiments": [
   [
    "Does fine-tuning beat fixed features?",
@@ -61,7 +61,7 @@
  "limits": "Resampling regions gives a 95% range of about 88% to 93%. Many versions were compared on the same development data, which can flatter the result. No evaluation target was used for training or model choice, and no prediction was edited by hand.",
  "ai": "Claude Code wrote most of the code, ran the experiments and drafted this report and its figures under my direction. OpenAI Codex reviewed the pipeline and the report, and suggested the per-site history. Built with PyTorch, timm and scikit-learn on a rented private GPU machine.",
  "moves": "Previous stage in rows, all sites together. Darker is a larger share of the row.",
- "sites": "Targets share the sites but no regions. The hardest site supplies 55% of them. Weighting my scores by target share gives about 89%. The private score is unknown.",
+ "sites": "The hardest site supplies 55% of the targets. Weighting my scores by target share gives about 89%. The private score is unknown.",
  "round2": [
   [
    "<b>12 one-photo runs + site history</b>",
@@ -83,6 +83,7 @@
   ]
  ],
  "round2_note": "These networks saw the current photo, plus the earlier photo and stage when available. The rule was set before their first score: switch to the mix only if both metrics rise. It fixed 23 answers and broke 25.",
- "pipe_note": "P(stage) is its share of the training photos. Site rates are smoothed towards the rate for all sites. Gaps are 1–7 days or other. Each fold has 7 Nano and 5 Small models, at 64×512 or 96×768; four dim the area outside the mask. Every photo is also scored flipped. A test photo uses only the 12 models trained without its region; a target uses all 60.",
- "own": []
+ "pipe_note": "P(stage) is its share of the training photos. Site rates are smoothed towards all sites. Gaps are 1–7 days or other. Each fold has 7 Nano and 5 Small models at 64×512 or 96×768; four dim outside the mask. Photos are also scored flipped. A test photo uses only the 12 models trained without its region; a target uses all 60.",
+ "own": [],
+ "repo": "https://github.com/csdeepak/skylark_cv_gse"
 }

@@ -107,15 +107,16 @@ def review():
 F = D['steps'][-1]; G = (F['acc']-D['steps'][3]['acc'])*100
 tiles = [(f"{F['acc']:.1%}", 'accuracy on held-out regions (5 folds)'), (f"{F['macro_f1']:.3f}", 'macro F1, every stage counts equally'), (f'+{G:.1f} points', 'over frozen networks with site history (84.2%)')]
 rows = ''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in T['experiments'])
-vid = f'<a href="{T["video"]}">Watch the {T["video_len"]} video summary</a>' if T.get('video') else ''
+vid = f'<a href="{T["video"]}">Video walkthrough ({T["video_len"]})</a>' if T.get('video') else '<mark>Video link goes here</mark>'
+links = f'{vid} &nbsp;|&nbsp; <a href="{T["repo"]}">Code on GitHub</a>'
 css = '''@page{size:A4;margin:9mm 12mm}*{box-sizing:border-box}body{font:10.6px/1.45 "Segoe UI",system-ui,sans-serif;color:#191919;margin:0;-webkit-print-color-adjust:exact}
 h1{font-size:21px;margin:0;font-weight:600}h2{font-size:12.6px;margin:7px 0 2px;font-weight:600}p{margin:0 0 4px}.sub{color:#5c5c5c;margin:1px 0 7px}a{color:#1757ac}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 7px}.tile{border:1px solid #dcdcdc;border-radius:5px;padding:5px 9px}.tile b{font-size:18px;font-weight:600;display:block;line-height:1.2}.tile span{color:#5c5c5c;font-size:9.6px}
+.links{margin:-4px 0 7px;font-size:11px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 7px}.tile{border:1px solid #dcdcdc;border-radius:5px;padding:5px 9px}.tile b{font-size:18px;font-weight:600;display:block;line-height:1.2}.tile span{color:#5c5c5c;font-size:9.6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cap{color:#5c5c5c;font-size:9.4px;margin:1px 0 4px}table{border-collapse:collapse;width:100%;font-size:9.8px}th{text-align:left;font-weight:600;border-bottom:1.2px solid #8a8a8a;padding:2px 8px 2px 0}td{border-bottom:1px solid #e4e4e4;padding:2.6px 8px 2.6px 0;vertical-align:top}
 .n td:nth-child(2),.n td:nth-child(3){font-variant-numeric:tabular-nums}ul{margin:0;padding-left:14px}li{margin-bottom:2px}.break{break-before:page}mark{background:#ffe9a8}'''
 own = '<h2>What I saw and decided</h2>'+''.join(f'<p>{x}</p>' for x in T['own']) if T.get('own') else ''
 H = f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>{T["title"]}</title><style>{css}</style><body>
-<h1>{T["title"]}</h1><p class="sub">C S Deepak · Skylark Drones AI/ML Intern Assignment · 24 December 2026{" · "+vid if vid else ""}</p>
+<h1>{T["title"]}</h1><p class="sub">C S Deepak · Skylark Drones AI/ML Intern Assignment · 24 December 2026 &nbsp;|&nbsp; {links}</p>
 <div class="tiles">{"".join(f'<div class="tile"><b>{a}</b><span>{b}</span></div>' for a, b in tiles)}</div>
 <h2>The task: name the highest stage finished across the whole table <span class="cap">(simplified drawings)</span></h2>{stages()}
 <h2>How a photo becomes a stage</h2>{pipeline()}<p>{T["pipeline"]}</p><p class="cap">{T["pipe_note"]}</p>

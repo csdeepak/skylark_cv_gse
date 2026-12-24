@@ -10,5 +10,6 @@ for f, n in names.items(): assert f.exists() and f.suffix.lower() not in bad and
 p = pd.read_csv(ROOT/'predictions.csv'); t = pd.read_csv(ROOT/'data/evaluation-inputs/targets.csv'); assert set(p.observation_id) == set(t.observation_id) and p.stage.isin(STAGES).all()
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for f, n in names.items(): z.write(f, n)
+n = len(__import__('pypdf').PdfReader(ROOT/'report/report.pdf').pages); assert n <= 2, f'report has {n} pages'
 shutil.copy2(ROOT/'predictions.csv', ROOT/'submit/predictions.csv'); shutil.copy2(ROOT/'report/report.pdf', ROOT/'submit/C_S_Deepak_report.pdf')
 print(out.name, f'{out.stat().st_size/1024:.0f} KB', *names.values(), sep='\n')
