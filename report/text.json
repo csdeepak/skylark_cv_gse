@@ -1,17 +1,17 @@
 {
  "title": "Reading solar farm construction stages from the air",
  "video": "",
- "video_len": "20-second",
- "pipeline": "A network pretrained on everyday photos is fine-tuned on the solar tables and gives a probability for each stage. If the table was surveyed before, those probabilities are adjusted by how tables at that site usually progress. With no earlier survey, the photo decides alone.",
+ "video_len": "23-second",
+ "pipeline": "The network starts from everyday photos and is retrained on the solar tables. The earlier survey then nudges close calls, using the square root of how much more likely each stage is given the table’s history.",
  "data": [
-  "2,395 labelled photos of 845 tables, from 4 sites and 69 regions.",
-  "The 680 targets share those sites, but none of their regions or tables.",
-  "Repeat visits stayed at the same stage 48% of the time and went backwards 1.5%, so history is a hint, not a rule.",
-  "53 visits jumped from Piling to Module Completed, so stages can be skipped between surveys.",
-  "Neighbouring tables, often at another stage, appear inside many crops."
+  "2,395 labelled photos: 845 tables, 69 regions, 4 sites.",
+  "The 680 targets share the sites, but no region or table.",
+  "48% of repeat visits show no change and 1.5% go backwards, so history is a hint, not a rule.",
+  "53 visits jump from Piling to Module Completed, so stages can be skipped.",
+  "Neighbouring tables at other stages appear in many crops."
  ],
- "split": "A random split would put neighbours, or the same table on another day, in both training and test. Hiding whole regions copies what the evaluation set asks for.",
- "progress": "Every score is on hidden regions. Fine-tuning gave the biggest gain. History helped the simple models most, and added less once the photo model was strong.",
+ "split": "A random split would put neighbours, or the same table on another day, in both training and test. Hiding whole regions copies the real evaluation.",
+ "progress": "Fine-tuning gave the biggest gain. Site history added 2.2 points to the frozen blend, but only 0.6 once the photo model was strong.",
  "experiments": [
   [
    "Does fine-tuning beat fixed features?",
@@ -29,7 +29,7 @@
    "Do neighbouring tables confuse it?",
    "Darken everything outside the mask, 4 matched pairs",
    "−0.3 (−1.0 to 0.3)",
-   "This way of using the mask did not help."
+   "No clear gain from using the mask this way."
   ],
   [
    "Does a sharper input help?",
@@ -41,29 +41,46 @@
    "How much is luck?",
    "Same Nano, another random start",
    "88.8% against 87.6%",
-   "Small gaps are not wins, so I blended runs instead of picking one."
+   "Small gaps can be chance, so runs were blended."
   ],
   [
    "Would another network do better?",
    "EfficientNetV2-S, and ConvNeXt-Small started from DINOv3",
    "84.0% and 88.9%",
    "Neither beat the usual ConvNeXt-Small at 89.4%."
-  ],
-  [
-   "Does seeing the earlier photo help?",
-   "Final model, or mixed half and half with a two-photo network",
-   "90.4% → 90.3%<br>−0.1 (−0.9 to 0.8)",
-   "No. The rule, set before the scores, was to switch only if both metrics rose."
   ]
  ],
  "ci": "Brackets are 95% intervals from resampling whole regions. Fold assignments are the same in every comparison.",
- "errors": "<b>82% of the 230 errors are one stage away.</b> Most sit between Rafter and Bracing, where the parts that differ are only a few pixels wide. Among the most confident errors I looked at, some were partly finished tables, such as holes along only part of a table labelled Not Started. In others the photo seemed to disagree with the label. I changed no labels.",
- "use": "The model knows when it is unsure. If a person checks the least certain fifth of the tables, accuracy on the rest rises from 90.4% to 96.7%, and that fifth contains 72% of all the mistakes.",
+ "errors": "189 of 230 errors are one stage off. Rafter and Bracing account for 76, the largest pair. The parts that separate them are only a few pixels wide.",
+ "use": "The model is least certain where it is most often wrong. Checking the least certain fifth catches 72% of all errors.",
  "next": [
+  "Score each support along the table, then take the lowest stage, to match the whole-table rule.",
   "Ask two people to relabel the most confident disagreements.",
-  "Predict each support along the table, then take the lowest stage, to match the whole-table rule.",
   "Test on a site the model has never seen."
  ],
- "limits": "The final score has a 95% interval of about 88% to 93% across regions, and the hardest site scores 85.5%. That site supplies 374 of the 680 targets, so the private score may be lower. I compared many versions on the same development data, which can flatter the result. No evaluation target was used for training or model choice, and no prediction was edited by hand.",
- "ai": "Claude Code wrote most of the code, ran the experiments and drafted this report and its figures under my direction. OpenAI Codex reviewed the pipeline three times and suggested the per-site history. Libraries: PyTorch, timm and scikit-learn. Training used a rented private GPU machine, deleted afterwards."
+ "limits": "Resampling regions gives a 95% range of about 88% to 93%. Many versions were compared on the same development data, which can flatter the result. No evaluation target was used for training or model choice, and no prediction was edited by hand.",
+ "ai": "Claude Code wrote most of the code, ran the experiments and drafted this report and its figures under my direction. OpenAI Codex reviewed the pipeline and the report, and suggested the per-site history. Built with PyTorch, timm and scikit-learn on a rented private GPU machine.",
+ "moves": "Previous stage in rows. The history step learns this pattern for each site.",
+ "sites": "Targets share the sites but no regions. The hardest site supplies 55% of them. Weighting my scores by target share gives about 89%. The private score is unknown.",
+ "round2": [
+  [
+   "<b>12 one-photo runs + site history</b>",
+   "<b>90.4%</b>",
+   "<b>0.881</b>",
+   "<b>Submitted</b>"
+  ],
+  [
+   "3 two-photo runs averaged",
+   "90.0%",
+   "0.876",
+   "Not used"
+  ],
+  [
+   "Equal mix of both",
+   "90.3%",
+   "0.879",
+   "Not used"
+  ]
+ ],
+ "round2_note": "The network saw both photos and the earlier stage. The rule was set before any scores: switch only if both metrics rise. The mix fixed 23 answers and broke 25."
 }

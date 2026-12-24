@@ -18,4 +18,6 @@ out = dict(steps=[dict(name=n.strip(), **score(y, p.argmax(1))) for n, p in step
            triage=[dict(check=k/100, acc=round(float(hit[o[int(k/100*len(o)):]].mean()), 4), caught=round(float((~hit[o[:int(k/100*len(o))]]).sum()/(~hit).sum()), 3)) for k in range(0, 41, 5)],
            site={s[:6]: [round(float(hit[d.site_id == s].mean()), 3), int((d.site_id == s).sum())] for s in d.site_id.unique()}, errors=int((~hit).sum()), adjacent=round(float((abs(g-y)[~hit] == 1).mean()), 3),
            acc_ci=np.quantile([hit[i].mean() for i in bs], [.025, .975]).round(3).tolist(), pair=A.pair)
+q = d[d.previous_observation_id.notna()]; mv = np.zeros((8, 8), int); np.add.at(mv, (lab[q.previous_observation_id].values.astype(int), q.y.values), 1); e = load_eval(); e = e[e.y.isna()]
+out['moves'] = mv.tolist(); out['targets'] = {s[:6]: int((e.site_id == s).sum()) for s in d.site_id.unique()}
 (ROOT/'report').mkdir(exist_ok=True); json.dump(out, open(ROOT/'report/data.json', 'w'), indent=1); print(json.dumps(out)[:1800])

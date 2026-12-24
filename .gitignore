@@ -13,3 +13,6 @@ __pycache__/
 brag-output/composition/.hyperframes/
 brag-output/*.mp4
 outputs/*.log
+report/examples.json
+report/report.html
+report/report.pdf
