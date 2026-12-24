@@ -1,5 +1,5 @@
 # Solar table construction stages from aerial photos
-C S Deepak, Skylark Drones AI/ML Intern Assignment. Start with `report.pdf`; `predictions.csv` holds the 680 predictions.
+C S Deepak, Skylark Drones AI/ML Intern Assignment. The report and `predictions.csv` are uploaded separately.
 
 ## Approach
 1. ConvNeXt networks (pretrained, from timm) are fine-tuned on the development photos. Every score comes from regions held out as a whole.
@@ -28,4 +28,5 @@ Training needs a CUDA GPU. Exact settings and scores of every run are in `output
 | `src/train.py`, `src/train_pair.py` | one-photo and two-photo training |
 | `src/history.py`, `src/predict.py` | earlier-stage adjustment, final predictions |
 | `src/final_eval.py`, `src/triage.py`, `src/errors.py` | scores with intervals, checking by confidence, error analysis |
+| `src/check_predictions.py` | read-only checks of the final file |
 | `src/report_data.py`, `report/` | numbers and figures in the report |

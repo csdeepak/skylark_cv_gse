@@ -104,3 +104,16 @@ Rule written at 12:58 PM, before any fold of these runs had a score:
 
 Candidate minus submitted: -0.1 points, 95% interval -0.9 to 0.8. 53 answers changed, 23 fixed and 25 broken. The rule needed both
 scores to rise, so nothing changes. Earlier photos did not add to what the current photo and the earlier stage already give.
+
+## Printed output of src/final_eval.py (24 Dec)
+```
+FINAL 12-run + site history    {'acc': 0.904, 'macro_f1': 0.8806}
+FINAL acc 95% interval over regions [0.8765, 0.9308] F1 [0.8518, 0.9065]
+frozen + site history minus frozen + pooled history: +0.0054 [0.0009, 0.0097]
+one fine-tuned Nano minus frozen Nano: +0.0818 [0.0631, 0.1]
+FINAL 12-run + site history minus 12-run image only: +0.0063 [-0.0004, 0.0138]
+FINAL 12-run + site history minus one fine-tuned Nano: +0.0163 [0.0065, 0.0264]
+4-run + history minus FINAL 12-run + site history: +0.0013 [-0.0034, 0.0063]
+Small only + history minus FINAL 12-run + site history: +0.0013 [-0.0056, 0.0083]
+dimming, 4 pairs, image only: -0.0033 [-0.0101, 0.0032]
+```

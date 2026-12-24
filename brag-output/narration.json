@@ -1,0 +1,11 @@
+{"intro": "One photo from above. Eight possible stages. Can a model tell how far this solar table has been built?",
+ "data": "We started with 2,395 labelled photos of 845 tables, across four sites. Many tables were photographed more than once, so we also knew their earlier stage.",
+ "split": "The first decision was a fair test. Neighbouring tables look alike, so we hid whole regions. Every score you will see comes from regions the model never trained on.",
+ "phase1": "Phase one was a simple start. Two ready-made vision networks, with a small classifier on top, reached 82 percent. Then we added the last survey. Tables move forward in a pattern, and each site has its own. That brought us to 84.",
+ "phase2": "Phase two was the big step. We retrained the network itself on solar tables, and one network jumped from 81 percent to 89.",
+ "blend": "But the same network, with a different random start, moved by a full point. So instead of picking a lucky run, we averaged twelve. With site history, that reached 90.4 percent.",
+ "failed": "Not everything worked. Dimming the neighbouring tables gave no clear gain. A different kind of network did worse, so we stayed with the first family.",
+ "phase3": "In phase three, the model also saw the table's earlier photo. We set the rule before looking: switch only if both scores rise. They did not. So we kept the simpler model.",
+ "errors": "Where does it still go wrong? Most mistakes are just one stage off. The hardest call is rafter or bracing, and the difference is one thin diagonal brace.",
+ "use": "The model also knows when it is unsure. Send the least certain fifth to a person, and the photos it handles alone are 96.7 percent correct.",
+ "end": "So, what did this project teach us? Test fairly, before you trust a score. Teach the model your problem, not just everyday photos. Keep only what the evidence supports. And let people handle the hard cases. That is how a drone photo becomes progress a site team can act on."}

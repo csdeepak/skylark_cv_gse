@@ -33,27 +33,27 @@ def strip(x, y, w, h):
 
 def pipeline():
     s = '<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7a7a7a"/></marker></defs>'
-    s += t(66, 10, 'Photo of one table', 10.4, INK, 'middle', 600)+strip(2, 36, 128, 24)+t(66, 90, 'resized to 96 × 768', 9.2, MUT, 'middle')+arrow('M134 48H154')
+    s += t(66, 10, 'Photo of one table', 10.4, INK, 'middle', 600)+strip(2, 36, 128, 24)+t(66, 90, '96 × 768 example', 9.2, MUT, 'middle')+arrow('M134 48H154')
     s += t(306, 10, 'Fine-tuned ConvNeXt', 10.4, INK, 'middle', 600)+f'<rect x="158" y="17" width="296" height="62" rx="6" fill="#f1f7fe" stroke="{B}"/>'
     for x, w, h, n, lab in ((168, 84, 21, 5, '24×192'), (276, 58, 15, 6, '12×96'), (358, 38, 10, 7, '6×48'), (418, 22, 6, 8, '3×24')):
         s += ''.join(f'<rect x="{x+i*1.6}" y="{52-h/2-i*2.2+3:.1f}" width="{w-10}" height="{h}" rx="1.5" fill="{RAMP[3+n-5]}" stroke="#fff" stroke-width=".6"/>' for i in range(n))+t(x+w/2-3, 75, lab, 8.8, MUT, 'middle')
     s += t(306, 90, 'four steps: from fine detail to the pattern of the whole table', 9.2, MUT, 'middle')+arrow('M456 48H476')
     s += t(528, 10, '8 stage scores', 10.4, INK, 'middle', 600)+''.join(f'<rect x="{484+i*11}" y="{74-h}" width="8" height="{h}" rx="1.5" fill="{B if h == 46 else "#9dc8f7"}"/>' for i, h in enumerate((3, 3, 4, 9, 34, 46, 7, 3)))+t(528, 90, 'illustration', 9.2, MUT, 'middle')+arrow('M578 48H600')
-    s += box(602, 26, 100, 44, 'Average', '12 runs × 5 folds', True)+arrow('M652 70V112')
+    s += box(602, 26, 100, 44, 'Mean per stage', '12 runs', True)+arrow('M652 70V112')
     s += box(0, 114, 130, 42, 'Earlier survey', 'stage and time since')+arrow('M130 135H156')+box(158, 114, 296, 42, 'How tables at this site usually move on', 'learned from development tables only', True)+arrow('M454 135H476')
-    s += box(478, 114, 224, 42, 'Adjust the scores, take the highest', 'skipped for the 107 targets with no usable history', True)
+    s += box(478, 114, 224, 42, 'Adjust the scores, take the highest', 'no earlier label: photo only (107 targets)', True)
     return svg(704, 160, s, 'A photo passes through a fine-tuned network to eight scores, which are averaged and adjusted by the earlier survey')
 
 def progress():
-    S = [D['steps'][i] for i in (0, 1, 3, 4, 5, 6)]; N = ['One network + simple classifier', 'Two networks averaged', '+ site history', 'One network', '12 runs averaged', '+ site history (submitted)']; h = 19; s = ''; Y = lambda i: 30+h*i+(12 if i > 2 else 0)
+    S = [D['steps'][i] for i in (0, 1, 3, 4, 5, 6)]; N = ['One network + simple classifier', 'Two networks averaged', '+ site history', 'One network', '12 runs averaged', '+ site history (final model)']; h = 19; s = ''; Y = lambda i: 30+h*i+(12 if i > 2 else 0)
     for key, name, x0, lo, hi, f in (('acc', 'Accuracy', 262, .78, .92, '{:.1%}'), ('macro_f1', 'Macro F1', 500, .75, .89, '{:.3f}')):
-        X = lambda v: x0+(v-lo)/(hi-lo)*170; s += t(x0, 11, name, 10.4, INK, 'start', 600)
+        X = lambda v: x0+(v-lo)/(hi-lo)*170; s += t(x0, 11, name, 10.4, INK, 'start', 600)+t(x0, Y(5)+17, f.format(lo), 9, MUT)+t(x0+170, Y(5)+17, f.format(hi), 9, MUT, 'end')
         for i, r in enumerate(S):
             y, v = Y(i), r[key]; last = i == 5; s += f'<line x1="{x0}" y1="{y}" x2="{x0+170}" y2="{y}" stroke="{GRID}"/><circle cx="{X(v):.1f}" cy="{y}" r="{5.5 if last else 4.5}" fill="{B if last else "#6aabf1"}"/>'+t(X(v)+10, y+3.6, f.format(v), 10, INK, 'start', 600 if last else 400)
         for q in ((0, 1, 2), (3, 4, 5)): s += '<path d="M'+'L'.join(f'{X(S[i][key]):.1f} {Y(i)}' for i in q)+'" fill="none" stroke="#6aabf1" stroke-width="1.6" opacity=".55"/>'
     for i, n in enumerate(N): s += t(246, Y(i)+4, n, 10.2, INK, 'end', 600 if i == 5 else 400)
     s += t(0, Y(1)+4, 'Frozen', 10.2, MUT)+t(0, Y(4)+4, 'Fine-tuned', 10.2, MUT)+f'<path d="M62 {Y(0)-6}V{Y(2)+6}M62 {Y(3)-6}V{Y(5)+6}" stroke="#c2c2c2" stroke-width="1.5"/>'
-    return svg(704, Y(5)+10, s, 'Accuracy and macro F1 for frozen and fine-tuned models, before and after blending and site history')
+    return svg(704, Y(5)+20, s, 'Accuracy and macro F1 for frozen and fine-tuned models, before and after blending and site history')
 
 def folds():
     s = ''; import random; rnd = random.Random(4); 
@@ -70,7 +70,7 @@ def heat():
         for j in range(8):
             v = C[i][j]/n; k = min(12, int(v*12.99)); f = '#f7f7f7' if C[i][j] == 0 else RAMP[k]
             s += f'<rect x="{x0+j*c}" y="{y0+i*20}" width="{c-2}" height="18" rx="2" fill="{f}"/>'+(t(x0+j*c+c/2-1, y0+i*20+13, C[i][j], 9.6, '#fff' if k >= 7 and C[i][j] else INK, 'middle') if C[i][j] else '')
-    s += t(x0+8*c+16, 10, 'F1', 9.6, MUT, 'middle')+''.join(t(x0+8*c+16, y0+i*20+13, f'{v:.2f}', 9.8, INK, 'middle', 600 if v < .8 else 400) for i, v in enumerate(D['f1']))
+    s += t(x0+8*c+16, 10, 'F1', 9.6, MUT, 'middle')+''.join(t(x0+8*c+16, y0+i*20+13, f'{v:.2f}', 9.8, INK, 'middle', 600 if v < .8 else 400) for i, v in enumerate(2*C[i][i]/(sum(C[i])+sum(q[i] for q in C)) for i in range(8)))
     return svg(366, 194, s, 'Confusion matrix, true stage in rows, with F1 for each stage')
 
 def moves():
@@ -90,21 +90,22 @@ def sites():
 def closeup():
     def cell(x, brace):
         q = f'<rect x="{x}" y="14" width="152" height="70" rx="4" fill="#e6d9c3"/>'
-        for c in (x+38, x+114): q += f'<path d="M{c} 20V78" stroke="#6d7785" stroke-width="6"/>'+(f'<path d="M{c-20} 68L{c+22} 30" stroke="{O}" stroke-width="3"/>' if brace else '')+f'<path d="M{c+4} 49L{c+30} 26" stroke="#5b4a35" stroke-width="4" opacity=".35"/>'
+        for c in (x+38, x+114): q += f'<path d="M{c} 20V78" stroke="#6d7785" stroke-width="6"/>'+(f'<path d="M{c-20} 68L{c+22} 30" stroke="{O}" stroke-width="3"/>' if brace else '')
         return q
     C = D['cm']; r, q = C[4][5], C[5][4]; s = cell(0, False)+cell(182, True)+t(76, 9, 'Rafter', 10.2, INK, 'middle', 600)+t(258, 9, 'Bracing', 10.2, INK, 'middle', 600)
     s += '<defs><marker id="c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7a7a7a"/></marker></defs><path d="M76 104H252" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#c)"/><path d="M258 129H82" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#c)"/>'
-    s += t(167, 98, f'{r} of {sum(C[4])} Rafter tables called Bracing', 9.8, INK, 'middle')+t(167, 123, f'{q} of {sum(C[5])} Bracing tables called Rafter', 9.8, INK, 'middle')
+    s += t(167, 98, f'{r} of {sum(C[4])} Rafter photos called Bracing', 9.8, INK, 'middle')+t(167, 123, f'{q} of {sum(C[5])} Bracing photos called Rafter', 9.8, INK, 'middle')
     return svg(334, 136, s, 'Rafter and Bracing differ only by thin diagonal braces')
 
 def review():
     n = sum(map(sum, D['cm'])); e = D['errors']; k = next(p for p in D['triage'] if p['check'] == .2); m = int(.2*n); c = round(k['caught']*e); r = e-c; w = 700/n; x = m*w; s = ''
-    for x0, tot, bad, a, b, on in ((0, m, c, f'A person checks {m:,}', f'{c} errors here', True), (x+3, n-m, r, f'The model answers {n-m:,} alone', f'{r} errors here, {k["acc"]:.1%} correct', False)):
+    for x0, tot, bad, a, b, on in ((0, m, c, f'Flag {m:,} for review', f'{c} model errors', True), (x+3, n-m, r, f'Accept {n-m:,} automatically', f'{r} model errors · {k["acc"]:.1%} correct', False)):
         s += f'<rect x="{x0}" y="16" width="{tot*w-3:.1f}" height="22" rx="3" fill="#cfe2fa"/><rect x="{x0}" y="16" width="{bad*w:.1f}" height="22" rx="3" fill="{O}"/>'+t(x0, 10, a, 10.2, INK, 'start', 600)+t(x0, 51, b, 9.8)
+    s += f'<rect x="560" y="43" width="9" height="9" fill="{O}"/>'+t(573, 51, 'model wrong', 9.3, MUT)+'<rect x="636" y="43" width="9" height="9" fill="#cfe2fa"/>'+t(649, 51, 'correct', 9.3, MUT)
     return svg(704, 56, s, 'Sending the least certain fifth to a person catches most errors')
 
 F = D['steps'][-1]; G = (F['acc']-D['steps'][3]['acc'])*100
-tiles = [(f"{F['acc']:.1%}", 'accuracy on whole regions the model never saw'), (f"{F['macro_f1']:.3f}", 'macro F1, every stage counts equally'), (f'+{G:.1f} points', 'accuracy over the frozen version')]
+tiles = [(f"{F['acc']:.1%}", 'accuracy on held-out regions (5 folds)'), (f"{F['macro_f1']:.3f}", 'macro F1, every stage counts equally'), (f'+{G:.1f} points', 'over frozen networks with site history (84.2%)')]
 rows = ''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in T['experiments'])
 vid = f'<a href="{T["video"]}">Watch the {T["video_len"]} video summary</a>' if T.get('video') else ''
 css = '''@page{size:A4;margin:9mm 12mm}*{box-sizing:border-box}body{font:10.6px/1.45 "Segoe UI",system-ui,sans-serif;color:#191919;margin:0;-webkit-print-color-adjust:exact}
@@ -112,11 +113,12 @@ h1{font-size:21px;margin:0;font-weight:600}h2{font-size:12.6px;margin:7px 0 2px;
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 7px}.tile{border:1px solid #dcdcdc;border-radius:5px;padding:5px 9px}.tile b{font-size:18px;font-weight:600;display:block;line-height:1.2}.tile span{color:#5c5c5c;font-size:9.6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cap{color:#5c5c5c;font-size:9.4px;margin:1px 0 4px}table{border-collapse:collapse;width:100%;font-size:9.8px}th{text-align:left;font-weight:600;border-bottom:1.2px solid #8a8a8a;padding:2px 8px 2px 0}td{border-bottom:1px solid #e4e4e4;padding:2.6px 8px 2.6px 0;vertical-align:top}
 .n td:nth-child(2),.n td:nth-child(3){font-variant-numeric:tabular-nums}ul{margin:0;padding-left:14px}li{margin-bottom:2px}.break{break-before:page}mark{background:#ffe9a8}'''
+own = '<h2>What I saw and decided</h2>'+''.join(f'<p>{x}</p>' for x in T['own']) if T.get('own') else ''
 H = f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>{T["title"]}</title><style>{css}</style><body>
 <h1>{T["title"]}</h1><p class="sub">C S Deepak · Skylark Drones AI/ML Intern Assignment · 24 December 2026{" · "+vid if vid else ""}</p>
 <div class="tiles">{"".join(f'<div class="tile"><b>{a}</b><span>{b}</span></div>' for a, b in tiles)}</div>
 <h2>The task: name the highest stage finished across the whole table <span class="cap">(simplified drawings)</span></h2>{stages()}
-<h2>How a photo becomes a stage</h2>{pipeline()}<p>{T["pipeline"]}</p>
+<h2>How a photo becomes a stage</h2>{pipeline()}<p>{T["pipeline"]}</p><p class="cap">{T["pipe_note"]}</p>
 <div class="two"><div><h2>What the data told me</h2><ul>{"".join(f"<li>{x}</li>" for x in T["data"])}</ul></div><div><h2>A fair test: hide whole regions</h2>{folds()}<p>{T["split"]}</p></div></div>
 <h2>What moved the score</h2>{progress()}<p>{T["progress"]}</p>
 <div class="two"><div><h2>How tables move between surveys</h2>{moves()}<p class="cap">{T["moves"]}</p></div><div><h2>Not every site is equally hard</h2>{sites()}<p>{T["sites"]}</p></div></div>
@@ -124,7 +126,7 @@ H = f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>{T["title"]}
 <table class="n"><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>Decision</th></tr>{"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in T["round2"])}</table><p class="cap">{T["round2_note"]}</p>
 <h2>Smaller experiments</h2><table><tr><th>Question</th><th>What I compared</th><th style="width:19%">Accuracy</th><th>What it showed</th></tr>{rows}</table><p class="cap">{T["ci"]}</p>
 <div class="two"><div><h2>Where it goes wrong</h2>{heat()}<p class="cap">Rows are true stages, columns are predictions.</p></div><div><h2>The hardest pair: is there a thin diagonal brace?</h2>{closeup()}<p>{T["errors"]}</p></div></div>
-<h2>Using it on site: send only the unsure tables to a person</h2>{review()}<p>{T["use"]}</p>
+<h2>Using it on site: a simulated review of 2,395 held-out photos</h2>{review()}<p>{T["use"]}</p>
 <div class="two"><div><h2>With more time</h2><ul>{"".join(f"<li>{x}</li>" for x in T["next"])}</ul></div><div><h2>Limits</h2><p>{T["limits"]}</p></div></div>
-<h2>How I used AI</h2><p>{T["ai"]}</p></body></html>'''
+{own}<h2>How I used AI</h2><p>{T["ai"]}</p></body></html>'''
 (R/'report.html').write_text(H, encoding='utf-8'); print('ok', len(H))

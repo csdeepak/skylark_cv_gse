@@ -1,29 +1,29 @@
 {
  "title": "Reading solar farm construction stages from the air",
  "video": "",
- "video_len": "23-second",
- "pipeline": "The network starts from everyday photos and is retrained on the solar tables. The earlier survey then nudges close calls, using the square root of how much more likely each stage is given the table’s history.",
+ "video_len": "2-minute",
+ "pipeline": "With an earlier survey, each stage’s score is multiplied by √[P(stage | site, earlier stage, survey gap) / P(stage)]. A stage gains when the table’s history makes it more likely than usual, and loses when it makes it less likely. The highest score wins.",
  "data": [
   "2,395 labelled photos: 845 tables, 69 regions, 4 sites.",
   "The 680 targets share the sites, but no region or table.",
   "48% of repeat visits show no change and 1.5% go backwards, so history is a hint, not a rule.",
-  "53 visits jump from Piling to Module Completed, so stages can be skipped.",
+  "53 tables went from Piling to Module Completed between two surveys, with nothing recorded in between.",
   "Neighbouring tables at other stages appear in many crops."
  ],
  "split": "A random split would put neighbours, or the same table on another day, in both training and test. Hiding whole regions copies the real evaluation.",
- "progress": "Fine-tuning gave the biggest gain. Site history added 2.2 points to the frozen blend, but only 0.6 once the photo model was strong.",
+ "progress": "The fine-tuned pipeline brought the largest gain: the same network went from 80.6% to 88.8%. Site history then added 2.2 points to the frozen pair, but 0.6 to the stronger fine-tuned blend.",
  "experiments": [
   [
    "Does fine-tuning beat fixed features?",
    "Same ConvNeXt-Nano, frozen or fine-tuned",
    "80.6% → 88.8%<br>+8.2 points (6.3 to 10.0)",
-   "The largest gain. Thin steel parts are unlike everyday photos."
+   "The largest gain. Class weights, augmentation and flips changed too."
   ],
   [
    "Do sites progress differently?",
    "One history table for all sites, or one per site",
    "83.6% → 84.2%<br>+0.5 (0.1 to 1.0)",
-   "Yes. Small sites borrow from the shared table."
+   "Learning per site helped. Every site also borrows from the shared table."
   ],
   [
    "Do neighbouring tables confuse it?",
@@ -51,8 +51,8 @@
   ]
  ],
  "ci": "Brackets are 95% intervals from resampling whole regions. Fold assignments are the same in every comparison.",
- "errors": "189 of 230 errors are one stage off. Rafter and Bracing account for 76, the largest pair. The parts that separate them are only a few pixels wide.",
- "use": "The model is least certain where it is most often wrong. Checking the least certain fifth catches 72% of all errors.",
+ "errors": "189 of 230 errors are one stage off. Rafter and Bracing account for 76, the largest pair. What separates them is a thin diagonal brace.",
+ "use": "Photos are ranked by the model’s own confidence. The lowest fifth holds 166 of the 230 errors (72%).",
  "next": [
   "Score each support along the table, then take the lowest stage, to match the whole-table rule.",
   "Ask two people to relabel the most confident disagreements.",
@@ -60,7 +60,7 @@
  ],
  "limits": "Resampling regions gives a 95% range of about 88% to 93%. Many versions were compared on the same development data, which can flatter the result. No evaluation target was used for training or model choice, and no prediction was edited by hand.",
  "ai": "Claude Code wrote most of the code, ran the experiments and drafted this report and its figures under my direction. OpenAI Codex reviewed the pipeline and the report, and suggested the per-site history. Built with PyTorch, timm and scikit-learn on a rented private GPU machine.",
- "moves": "Previous stage in rows. The history step learns this pattern for each site.",
+ "moves": "Previous stage in rows, all sites together. Darker is a larger share of the row.",
  "sites": "Targets share the sites but no regions. The hardest site supplies 55% of them. Weighting my scores by target share gives about 89%. The private score is unknown.",
  "round2": [
   [
@@ -82,5 +82,7 @@
    "Not used"
   ]
  ],
- "round2_note": "The network saw both photos and the earlier stage. The rule was set before any scores: switch only if both metrics rise. The mix fixed 23 answers and broke 25."
+ "round2_note": "These networks saw the current photo, plus the earlier photo and stage when available. The rule was set before their first score: switch to the mix only if both metrics rise. It fixed 23 answers and broke 25.",
+ "pipe_note": "P(stage) is its share of the training photos. Site rates are smoothed towards the rate for all sites. Gaps are 1–7 days or other. Each fold has 7 Nano and 5 Small models, at 64×512 or 96×768; four dim the area outside the mask. Every photo is also scored flipped. A test photo uses only the 12 models trained without its region; a target uses all 60.",
+ "own": []
 }

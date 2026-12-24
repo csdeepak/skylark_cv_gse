@@ -16,3 +16,7 @@ outputs/*.log
 report/examples.json
 report/report.html
 report/report.pdf
+.venv-voice/
+brag-output/voice/
+brag-output/composition/assets/voice/
+submit/
