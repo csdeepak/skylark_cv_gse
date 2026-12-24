@@ -1,6 +1,6 @@
 {
  "title": "Reading solar farm construction stages from the air",
- "video": "",
+ "video": "https://drive.google.com/file/d/1L5S_dQudCRt83bYVuZ5uOtujGp8QqItP/view?usp=sharing",
  "video_len": "2-minute",
  "pipeline": "With an earlier survey, each stage’s score is multiplied by √[P(stage | site, earlier stage, survey gap) / P(stage)]. A stage gains when the table’s history makes it more likely than usual, and loses when it makes it less likely. The highest score wins.",
  "data": [
