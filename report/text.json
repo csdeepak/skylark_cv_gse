@@ -45,9 +45,15 @@
   ],
   [
    "Would another network do better?",
-   "EfficientNetV2-S, one setting",
-   "84.0%",
-   "Worse here. I kept ConvNeXt."
+   "EfficientNetV2-S, and ConvNeXt-Small started from DINOv3",
+   "84.0% and 88.9%",
+   "Neither beat the usual ConvNeXt-Small at 89.4%."
+  ],
+  [
+   "Does seeing the earlier photo help?",
+   "Final model, or mixed half and half with a two-photo network",
+   "90.4% → 90.3%<br>−0.1 (−0.9 to 0.8)",
+   "No. The rule, set before the scores, was to switch only if both metrics rose."
   ]
  ],
  "ci": "Brackets are 95% intervals from resampling whole regions. Fold assignments are the same in every comparison.",

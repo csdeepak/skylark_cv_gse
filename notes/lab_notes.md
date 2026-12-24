@@ -92,3 +92,15 @@ Rule written at 12:58 PM, before any fold of these runs had a score:
 - The exact submitted setting (fixed weight 0.5) scores .904 / .881 (`src/final_eval.py`). The .900 / .875 above lets each fold pick its own weight.
 - Dimming outside the mask: -0.3 points over four matched pairs, 95% interval -1.0 to 0.3. It did not help, and we cannot say it hurts.
 - Larger input helped Small (+0.5, +0.6) but not Nano (-0.5, -0.2).
+
+### Result, 1:10 PM: keep the submitted model
+| Model | Accuracy | Macro F1 |
+|---|---|---|
+| pair_small / pair_small_s1 / pair_dino | .892 / .894 / .892 | .867 / .870 / .865 |
+| single_dino (control, one photo) | .889 | .862 |
+| Average of the three two-photo runs | .900 | .876 |
+| **Submitted model** | **.904** | **.881** |
+| Candidate (half and half) | .903 | .879 |
+
+Candidate minus submitted: -0.1 points, 95% interval -0.9 to 0.8. 53 answers changed, 23 fixed and 25 broken. The rule needed both
+scores to rise, so nothing changes. Earlier photos did not add to what the current photo and the earlier stage already give.

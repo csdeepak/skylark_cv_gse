@@ -1,0 +1,1 @@
+One aerial photo, eight construction stages. My model names the right one 90.4% of the time in regions it never saw, and knows which tables a person should check.
