@@ -23,3 +23,11 @@ All scores: 5 folds, whole regions held out, development data only.
 
 The history weight was compared on the same folds it is reported on, so row 4 is slightly optimistic.
 Running: fine-tuned ConvNeXt-Nano, with and without dimming pixels outside the mask (folds 0 and 1).
+
+## Error analysis of row 4 (392 errors)
+- 79% of errors are one stage away; 57% are too high.
+- F1 per stage: Not Started .905, Auguring .779, Piling .795, Piling Cap .774, Rafter .634, Bracing .681,
+  Purlin .898, Module Completed .982.
+- Largest single confusion: true Rafter predicted Bracing (48 of 200); the reverse happens 37 times of 246.
+- Accuracy by site ranges from .761 (s_dc43, also the source of 374 of 680 targets) to .941 (s_d96f).
+- 58 of 1,468 confident predictions (above 0.8) are wrong: candidates for label errors, not yet inspected.
