@@ -60,6 +60,7 @@ for k in A.folds:
     # The last epoch is always used: picking the best epoch on the held-out fold would inflate the score.
     oof[va] = predict(m, X, va); print(f'{A.tag} FOLD {k}', score(d.y[va], oof[va].argmax(1)), flush=True)
     if A.predict: ev.append(predict(m, E, np.arange(len(e))))
+    if dev == 'cuda': torch.save({n: v.half() if v.is_floating_point() else v for n, v in m.state_dict().items()}, CACHE/f'weights_{A.tag}_fold{k}.pt')
     save_pred(f'fold{k}_{A.tag}', d.observation_id[va], oof[va], **({'targets': ev[-1]} if ev else {}))  # survives an interruption
 ok = ~np.isnan(oof[:, 0]); r = score(d.y[ok], oof[ok].argmax(1)); print(A.tag, 'OOF', r, f'{ok.sum()} of {len(d)} rows, folds {A.folds}', flush=True)
 save_pred(f'oof_{A.tag}', d.observation_id, oof)

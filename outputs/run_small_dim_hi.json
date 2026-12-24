@@ -1,0 +1,22 @@
+{
+ "tag": "small_dim_hi",
+ "model": "convnext_small.in12k_ft_in1k",
+ "mask": "dim",
+ "epochs": 12,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "lr": 0.0001,
+ "h": 96,
+ "w": 768,
+ "threads": 6,
+ "seed": 0,
+ "predict": true,
+ "acc": 0.8889,
+ "macro_f1": 0.864,
+ "seconds": 540
+}

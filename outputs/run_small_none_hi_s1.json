@@ -1,0 +1,22 @@
+{
+ "tag": "small_none_hi_s1",
+ "model": "convnext_small.in12k_ft_in1k",
+ "mask": "none",
+ "epochs": 12,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "lr": 0.0001,
+ "h": 96,
+ "w": 768,
+ "threads": 6,
+ "seed": 100,
+ "predict": true,
+ "acc": 0.8952,
+ "macro_f1": 0.8716,
+ "seconds": 325
+}

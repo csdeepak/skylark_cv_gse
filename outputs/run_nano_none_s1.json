@@ -1,0 +1,22 @@
+{
+ "tag": "nano_none_s1",
+ "model": "convnext_nano.in12k_ft_in1k",
+ "mask": "none",
+ "epochs": 12,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "lr": 0.0002,
+ "h": 64,
+ "w": 512,
+ "threads": 4,
+ "seed": 100,
+ "predict": true,
+ "acc": 0.876,
+ "macro_f1": 0.8487,
+ "seconds": 312
+}
