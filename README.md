@@ -1,5 +1,5 @@
 # Solar table construction stages from aerial photos
-C S Deepak, Skylark Drones AI/ML Intern Assignment. The report and `predictions.csv` are uploaded separately.
+C S Deepak, Skylark Drones AI/ML Intern Assignment. The report and `predictions.csv` are uploaded separately. `project_video.mp4` is a 2-minute narrated walkthrough (AI voice).
 
 ## Approach
 1. ConvNeXt networks (pretrained, from timm) are fine-tuned on the development photos. Every score comes from regions held out as a whole.

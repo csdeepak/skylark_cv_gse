@@ -107,7 +107,7 @@ def review():
 F = D['steps'][-1]; G = (F['acc']-D['steps'][3]['acc'])*100
 tiles = [(f"{F['acc']:.1%}", 'accuracy on held-out regions (5 folds)'), (f"{F['macro_f1']:.3f}", 'macro F1, every stage counts equally'), (f'+{G:.1f} points', 'over frozen networks with site history (84.2%)')]
 rows = ''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in T['experiments'])
-vid = f'<a href="{T["video"]}">Video walkthrough ({T["video_len"]})</a>' if T.get('video') else '<mark>Video link goes here</mark>'
+vid = f'<a href="{T["video"]}">Video walkthrough ({T["video_len"]})</a>' if T.get('video') else 'Video: project_video.mp4 in the code ZIP'
 links = f'{vid} &nbsp;|&nbsp; <a href="{T["repo"]}">Code on GitHub</a>'
 css = '''@page{size:A4;margin:9mm 12mm}*{box-sizing:border-box}body{font:10.6px/1.45 "Segoe UI",system-ui,sans-serif;color:#191919;margin:0;-webkit-print-color-adjust:exact}
 h1{font-size:21px;margin:0;font-weight:600}h2{font-size:12.6px;margin:7px 0 2px;font-weight:600}p{margin:0 0 4px}.sub{color:#5c5c5c;margin:1px 0 7px}a{color:#1757ac}
